@@ -1,0 +1,152 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Icon from "@components/Icon.astro";
+import Wordmark from "@components/Wordmark.astro";
+import NavTab from "@components/NavTab.astro";
+import StatusChip from "@components/StatusChip.astro";
+import CensusTag from "@components/CensusTag.astro";
+import Button from "@components/Button.astro";
+import IconButton from "@components/IconButton.astro";
+import DepartmentPill from "@components/DepartmentPill.astro";
+import PatientCard from "@components/PatientCard.astro";
+import ShiftDock from "@components/ShiftDock.astro";
+import { ICON_LABELS, ICON_NAMES } from "../lib/icons";
+
+const chipTones = ["lime", "neutral", "critical", "white", "glass"] as const;
+const chipSizes = ["default", "compact"] as const;
+const chipLabels = {
+  lime: "Critical · Active Focus",
+  neutral: "Ready for Discharge",
+  critical: "Elevated",
+  white: "2L O2 Nasal",
+  glass: "Sinus Tach · +14 bpm",
+};
+---
+
+<Layout title="Inventory · Medora OS" current="inventory">
+  <main class="page-shell">
+    <div class="review-frame">
+      <h1 class="page-title">Inventory</h1>
+
+      <section class="inventory-block">
+        <p class="section-label">Icon</p>
+        <div class="icon-grid">
+          {
+            ICON_NAMES.map((name) => (
+              <div class="icon-tile">
+                <Icon name={name} />
+                <p class="caption">{ICON_LABELS[name]}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Wordmark</p>
+        <Wordmark />
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Status Chip</p>
+        {
+          chipSizes.map((size) => (
+            <div class="row">
+              {chipTones
+                .filter((tone) => tone !== "glass")
+                .map((tone) => (
+                  <StatusChip label={chipLabels[tone]} tone={tone} size={size} />
+                ))}
+            </div>
+          ))
+        }
+        <div class="glass-preview">
+          <StatusChip label={chipLabels.glass} tone="glass" size="default" />
+          <StatusChip label={chipLabels.glass} tone="glass" size="compact" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Census Tag</p>
+        <div class="row">
+          <CensusTag label="Total" tone="total" />
+          <CensusTag label="Stable" tone="stable" />
+          <CensusTag label="Monitor" tone="monitor" />
+          <CensusTag label="Critical" tone="critical" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Nav Tab</p>
+        <div class="word-row">
+          <NavTab label="Patients" state="active" />
+          <NavTab label="Records" state="inactive" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Button</p>
+        <div class="row">
+          <Button label="Sign 4 Rx Orders" style="primary" />
+          <Button label="Sign 4 Rx Orders" style="primary" icon />
+          <Button label="See All (248)" style="secondary" />
+          <Button label="See All (248)" style="secondary" icon />
+        </div>
+        <div class="row">
+          <Button label="Open Shift Handover" style="soft" />
+          <Button label="Open Shift Handover" style="soft" icon />
+          <Button label="Open EHR" style="pill" />
+          <Button label="Open EHR" style="pill" icon />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Icon Button</p>
+        <div class="row">
+          <IconButton style="neutral" />
+          <IconButton style="white" />
+          <IconButton style="dismiss" />
+        </div>
+        <div class="inverse-preview">
+          <IconButton style="glass" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Department Pill</p>
+        <div class="stack">
+          <DepartmentPill label="All Patients" icon="folder" state="selected" />
+          <DepartmentPill label="ICU Critical" icon="heart-rate" state="default" badge="3 high" />
+          <DepartmentPill label="Neurology" icon="brain" state="default" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Patient Card</p>
+        <div class="stack">
+          <PatientCard status="ready" />
+          <PatientCard status="critical" />
+          <PatientCard status="sepsis" />
+        </div>
+      </section>
+
+      <section class="inventory-block">
+        <p class="section-label">Shift Dock</p>
+        <ShiftDock />
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".nav-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((other) => {
+        const active = other === tab;
+        other.dataset.state = active ? "active" : "inactive";
+        other.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+</script>

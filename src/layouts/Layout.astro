@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  current: "review" | "foundations" | "inventory";
+}
+
+const { title, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Library pages">
+      <a href="/" aria-current={current === "review" ? "page" : undefined}>Library Review</a>
+      <a href="/foundations" aria-current={current === "foundations" ? "page" : undefined}>Foundations</a>
+      <a href="/inventory" aria-current={current === "inventory" ? "page" : undefined}>Inventory</a>
+    </nav>
+    <slot />
+  </body>
+</html>

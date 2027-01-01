@@ -1,0 +1,10 @@
+---
+interface Props {
+  label: string;
+  tone?: "total" | "stable" | "monitor" | "critical";
+}
+
+const { label, tone = "total" } = Astro.props;
+---
+
+<button class="census-tag" type="button" data-tone={tone}>{label}</button>

@@ -1,0 +1,78 @@
+---
+import StatusChip from "./StatusChip.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  status: "ready" | "critical" | "sepsis";
+}
+
+const { status } = Astro.props;
+
+const patients = {
+  ready: {
+    portrait: "/portraits/sofia.png",
+    alt: "Portrait of Sofia Navarro",
+    chip: "Ready for Discharge",
+    chipTone: "neutral" as const,
+    name: "Sofia Navarro",
+    meta: "MRN-66318 · 36y F",
+    location: "Surgery Rm 408 · Post-Appendectomy",
+    news2: "NEWS2 00",
+  },
+  critical: {
+    portrait: "/portraits/robert.png",
+    alt: "Portrait of Robert Morales",
+    chip: "Critical · Active Focus",
+    chipTone: "lime" as const,
+    name: "Robert Morales",
+    meta: "MRN-88412 · 64y M",
+    location: "ICU Bed 204 · Acute Chest Pain",
+    news2: "NEWS2 07",
+  },
+  sepsis: {
+    portrait: "/portraits/amara.png",
+    alt: "Portrait of Amara Koroma",
+    chip: "Sepsis Watch",
+    chipTone: "lime" as const,
+    name: "Amara Koroma",
+    meta: "MRN-79204 · 51y F",
+    location: "ER Bay 07 · Temp 39.1°C · HR 106",
+    news2: "NEWS2 05",
+  },
+};
+
+const patient = patients[status];
+---
+
+<article class="patient-card" data-status={status}>
+  <div class="portrait">
+    <div class="portrait-scene">
+      <img src={patient.portrait} alt={patient.alt} width="206" height="266" />
+      <div class="portrait-aura"></div>
+    </div>
+    {
+      [1, 2, 3, 4].map((step) => (
+        <div class="portrait-blur-mask" data-step={step} aria-hidden="true">
+          <div class="portrait-blur">
+            <div class="portrait-scene">
+              <img src={patient.portrait} alt="" width="206" height="266" />
+              <div class="portrait-aura"></div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="patient-content">
+    <StatusChip label={patient.chip} tone={patient.chipTone} />
+    <div class="patient-identity">
+      <h3 class="patient-name">{patient.name}</h3>
+      <p class="patient-meta">{patient.meta}</p>
+      <p class="patient-location">{patient.location}</p>
+    </div>
+    <div class="patient-footer">
+      <p class="news2">{patient.news2}</p>
+      <Button label="Open EHR" style="pill" icon />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+  tone?: "lime" | "neutral" | "critical" | "white" | "glass";
+  size?: "default" | "compact";
+}
+
+const { label, tone = "lime", size = "default" } = Astro.props;
+---
+
+<span class="status-chip" data-tone={tone} data-size={size}>{label}</span>

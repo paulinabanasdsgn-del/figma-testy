@@ -1,0 +1,90 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Wordmark from "@components/Wordmark.astro";
+import NavTab from "@components/NavTab.astro";
+import StatusChip from "@components/StatusChip.astro";
+import CensusTag from "@components/CensusTag.astro";
+import Button from "@components/Button.astro";
+import IconButton from "@components/IconButton.astro";
+import DepartmentPill from "@components/DepartmentPill.astro";
+import PatientCard from "@components/PatientCard.astro";
+import ShiftDock from "@components/ShiftDock.astro";
+---
+
+<Layout title="Library Review · Medora OS" current="review">
+  <main class="page-shell">
+    <div class="review-frame">
+      <h1 class="page-title">Library Review</h1>
+
+      <section class="section">
+        <p class="section-label">Wordmark and tabs</p>
+        <div class="word-row">
+          <Wordmark />
+          <NavTab label="Patients" state="active" />
+          <NavTab label="Records" state="inactive" />
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="section-label">Status Chip</p>
+        <div class="row">
+          <StatusChip label="Sepsis Watch" tone="lime" />
+          <StatusChip label="Critical · Active Focus" tone="lime" />
+          <StatusChip label="Ready for Discharge" tone="neutral" />
+          <StatusChip label="Elevated" tone="critical" />
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="section-label">Census Tag</p>
+        <div class="row">
+          <CensusTag label="Total" tone="total" />
+          <CensusTag label="Stable" tone="stable" />
+          <CensusTag label="Monitor" tone="monitor" />
+          <CensusTag label="Critical" tone="critical" />
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="section-label">Buttons</p>
+        <div class="row">
+          <Button label="See All (248)" style="secondary" />
+          <Button label="Sign 4 Rx Orders" style="primary" icon />
+          <Button label="Open Shift Handover" style="soft" icon />
+          <Button label="Open EHR" style="pill" icon />
+          <IconButton style="neutral" />
+          <IconButton style="dismiss" />
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="section-label">Department Pill</p>
+        <DepartmentPill label="All Patients" icon="folder" state="selected" />
+        <DepartmentPill label="ICU Critical" icon="heart-rate" state="default" badge="3 high" />
+      </section>
+
+      <section class="section">
+        <p class="section-label">Patient Card</p>
+        <PatientCard status="ready" />
+      </section>
+
+      <section class="section">
+        <p class="section-label">Shift Dock</p>
+        <ShiftDock />
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".nav-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((other) => {
+        const active = other === tab;
+        other.dataset.state = active ? "active" : "inactive";
+        other.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+</script>

@@ -1,0 +1,28 @@
+---
+import StatusChip from "./StatusChip.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  doctor?: string;
+  summary?: string;
+  time?: string;
+}
+
+const {
+  doctor = "Dr. Elena Vance",
+  summary = "Chief Physician · 14 projected ward discharges today · ER wait 14m.",
+  time = "08:00–16:00",
+} = Astro.props;
+---
+
+<section class="shift-dock">
+  <div class="shift-header">
+    <StatusChip label="Day Shift · Live" tone="lime" />
+    <p class="shift-time">{time}</p>
+  </div>
+  <div class="shift-copy">
+    <p class="shift-doctor">{doctor}</p>
+    <p class="shift-summary">{summary}</p>
+  </div>
+  <Button label="Open Shift Handover" style="soft" icon fullWidth />
+</section>
