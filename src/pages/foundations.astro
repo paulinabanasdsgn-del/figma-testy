@@ -1,0 +1,85 @@
+---
+import Layout from "@layouts/Layout.astro";
+
+const swatches = [
+  { name: "Canvas", color: "var(--color-bg-canvas)", border: true },
+  { name: "Surface", color: "var(--color-bg-surface)", border: true },
+  { name: "Chip", color: "var(--color-bg-chip)", border: true },
+  { name: "White", color: "var(--color-bg-white)", border: true },
+  { name: "Lime", color: "var(--color-bg-accent)", border: false },
+  { name: "Ink", color: "var(--color-text-primary)", border: false },
+  { name: "Critical", color: "var(--color-bg-critical-subtle)", border: false },
+  { name: "Inverse", color: "var(--color-bg-inverse)", border: false },
+];
+
+const spacing = [4, 8, 12, 16, 24, 32, 48];
+const radii = [
+  { label: "14", value: "14px" },
+  { label: "26", value: "26px" },
+  { label: "34", value: "34px" },
+  { label: "44", value: "44px" },
+  { label: "full", value: "999px" },
+];
+---
+
+<Layout title="Foundations · Medora OS" current="foundations">
+  <main class="page-shell">
+    <div class="foundations-frame">
+      <h1 class="page-title">Foundations</h1>
+
+      <section class="foundations-card">
+        <p class="section-label">Color</p>
+        <div class="swatches">
+          {
+            swatches.map((swatch) => (
+              <div class="swatch">
+                <div
+                  class="swatch-chip"
+                  data-border={swatch.border ? "true" : "false"}
+                  style={`background:${swatch.color}`}
+                />
+                <p class="caption">{swatch.name}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="type-stack">
+        <p class="section-label">Type</p>
+        <p class="type-nav">Patients</p>
+        <p class="type-patient">Sofia Navarro</p>
+        <p class="type-pill">ICU Critical</p>
+        <p class="type-location">Surgery Rm 408 · Post-Appendectomy</p>
+        <p class="type-status">Ready for Discharge</p>
+        <p class="type-metric">NEWS2 00</p>
+      </section>
+
+      <section class="spacing-list">
+        <p class="section-label">Spacing</p>
+        {
+          spacing.map((value) => (
+            <div class="spacing-row">
+              <div class="spacing-bar" style={`width:${value * 4}px`} />
+              <p class="caption">{value} px</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="foundations-card">
+        <p class="section-label">Radius</p>
+        <div class="radii">
+          {
+            radii.map((radius) => (
+              <div class="radius-sample">
+                <div class="radius-box" style={`border-radius:${radius.value}`} />
+                <p class="caption">{radius.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

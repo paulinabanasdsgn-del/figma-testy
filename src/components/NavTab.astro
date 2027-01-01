@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+  state?: "active" | "inactive";
+}
+
+const { label, state = "active" } = Astro.props;
+---
+
+<button class="nav-tab" type="button" data-state={state} aria-pressed={state === "active"}>
+  {label}
+</button>

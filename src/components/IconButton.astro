@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "../lib/icons";
+
+interface Props {
+  style?: "neutral" | "glass" | "white" | "dismiss";
+  icon?: IconName;
+  label?: string;
+}
+
+const { style = "neutral", icon = "plus", label = "Add" } = Astro.props;
+---
+
+<button class="icon-btn" type="button" data-style={style} aria-label={label}>
+  <Icon name={icon} />
+</button>

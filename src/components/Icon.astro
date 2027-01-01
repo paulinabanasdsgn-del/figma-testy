@@ -1,0 +1,15 @@
+---
+import { ICON_ASSETS, ICON_LABELS, type IconName } from "../lib/icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const asset = ICON_ASSETS[name];
+---
+
+<span class:list={["icon", `icon-${name}`, className]} data-name={`Icon/${ICON_LABELS[name]}`}>
+  <img src={asset.src} width={asset.width} height={asset.height} alt="" />
+</span>

@@ -1,0 +1,23 @@
+---
+import Icon from "./Icon.astro";
+import IconButton from "./IconButton.astro";
+import type { IconName } from "../lib/icons";
+
+interface Props {
+  label: string;
+  icon: IconName;
+  state?: "selected" | "default";
+  badge?: string;
+}
+
+const { label, icon, state = "default", badge } = Astro.props;
+---
+
+<div class="dept-pill" data-state={state}>
+  <div class="dept-body">
+    <Icon name={icon} />
+    <p class="dept-label">{label}</p>
+  </div>
+  {state === "selected" && <IconButton style="dismiss" label={`Dismiss ${label}`} />}
+  {state === "default" && badge && <span class="dept-badge">{badge}</span>}
+</div>

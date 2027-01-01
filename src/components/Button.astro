@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  style?: "primary" | "secondary" | "soft" | "pill";
+  icon?: boolean;
+  fullWidth?: boolean;
+}
+
+const { label, style = "primary", icon = false, fullWidth = false } = Astro.props;
+
+const iconSrc =
+  style === "primary"
+    ? { src: "/icons/arrow-right-white.svg", width: 24, height: 24 }
+    : style === "pill"
+      ? { src: "/icons/arrow-right-16.svg", width: 16, height: 16 }
+      : style === "soft"
+        ? { src: "/icons/arrow-up-right.svg", width: 24, height: 24 }
+        : { src: "/icons/arrow-right.svg", width: 24, height: 24 };
+---
+
+<button
+  class="btn"
+  type="button"
+  data-style={style}
+  data-icon={icon ? "true" : "false"}
+  style={fullWidth ? "width:100%" : undefined}
+>
+  <span>{label}</span>
+  {
+    icon && (
+      <span class={style === "pill" ? "btn-icon-16" : "btn-icon-24"}>
+        <img src={iconSrc.src} width={iconSrc.width} height={iconSrc.height} alt="" />
+      </span>
+    )
+  }
+</button>
